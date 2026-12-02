@@ -56,8 +56,9 @@ Two things stand out:
   is spent decoding posting blocks, which every algorithm has to do for these short lists.
 - **Plain WAND is slower than brute force on learned sparse weights.** Its per-term upper bounds are too loose
   when weights are spread out, so it pays the bookkeeping cost without skipping much. Block-Max WAND's
-  per-block bounds fix that. This matches what research on SPLADE efficiency found, for example
-  [Mallia et al., SIGIR 2022](https://arxiv.org/abs/2204.11154).
+  per-block bounds fix that. This matches what research on learned sparse efficiency reports, e.g. Mackenzie et al.,
+  *Wacky Weights in Learned Sparse Representations* (2021) and Mallia et al., *Faster Learned Sparse
+  Retrieval with Guided Traversal* (SIGIR 2022).
 
 The collection is synthetic, so absolute numbers on real data such as MS MARCO will differ.
 
