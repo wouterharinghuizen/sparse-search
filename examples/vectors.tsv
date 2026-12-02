@@ -1,0 +1,5 @@
+ai-02	splade:2.4 sparse:2.1 retrieval:1.8 learned:1.6 expansion:1.2 weights:0.9 search:0.7
+ai-03	bm25:2.6 ranking:1.5 frequency:1.3 lexical:1.1 retrieval:0.8 search:0.6
+ai-04	dense:2.5 vectors:1.9 embeddings:1.7 neighbours:1.2 retrieval:0.9 search:0.7
+ai-05	conversational:2.2 rewrite:1.8 query:1.4 followup:1.2 search:0.9 retrieval:0.6
+energy-01	wind:2.6 offshore:2.0 turbines:1.4 storms:1.1 power:1.0 energy:0.6

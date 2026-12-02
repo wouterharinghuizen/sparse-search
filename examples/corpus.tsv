@@ -1,0 +1,12 @@
+energy-01	Offshore wind farms in the North Sea deliver most of their power in autumn and winter storms.
+energy-02	Solar panels in the Netherlands produce five times more energy in June than in December.
+energy-03	A heat pump moves heat from outside air into the house and uses a heating curve to pick the water temperature.
+energy-04	Day-ahead electricity prices drop when wind and solar forecasts predict a sunny, windy day.
+energy-05	Battery storage shifts cheap solar power from the afternoon to the evening peak.
+ai-01	Graph neural networks forecast the weather on a global mesh faster than physics-based models.
+ai-02	Learned sparse retrieval models such as SPLADE expand queries and documents with weighted terms.
+ai-03	BM25 ranks documents by term frequency, inverse document frequency and document length.
+ai-04	Dense retrieval embeds queries and documents into vectors and searches with nearest neighbours.
+ai-05	Conversational search rewrites a follow-up question into a standalone query before retrieval.
+mixed-01	AI weather models can be fine-tuned to predict wind speed at turbine hub height for energy trading.
+mixed-02	Forecast errors in wind power cost grid operators money for balancing and reserve capacity.

@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gcc, os: ubuntu-latest, cxx: g++ }
+          - { name: clang, os: ubuntu-latest, cxx: clang++ }
+          - { name: apple-clang, os: macos-latest, cxx: clang++ }
+          - { name: msvc, os: windows-latest, cxx: cl }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Demo and small benchmark
+        shell: bash
+        run: |
+          BIN=build/sparse-search; [ -f build/Release/sparse-search.exe ] && BIN=build/Release/sparse-search.exe
+          $BIN index examples/corpus.tsv demo.idx
+          $BIN search demo.idx -k 3 "wind power forecast"
+          $BIN index examples/vectors.tsv vec.idx --impact
+          $BIN search vec.idx -k 3 "retrieval:1.0 sparse:0.8"
+          $BIN bench --docs 100000 --queries 300
+          $BIN bench --docs 100000 --queries 300 --impact
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with ASan and UBSan
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all"
+          cmake --build build -j 4
+      - run: ctest --test-dir build --output-on-failure
